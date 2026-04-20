@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Versiones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-8">
+
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <div class="bg-white p-6 rounded shadow-sm border border-gray-200 md:col-span-1 h-fit">
+        <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-gray-700" id="formTitle">Nueva Versión</h2>
+        <form id="versionForm" class="space-y-4">
+            <input type="hidden" id="versionId">
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Nombre del Paquete</label>
+                <input type="text" id="nombrePaquete" required class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Versión</label>
+                <input type="text" id="version" required class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Dependencias (separadas por coma)</label>
+                <input type="text" id="dependencias" class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500" placeholder="ej. java-17, wildfly">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Checksum</label>
+                <input type="text" id="checksum" class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Fecha de Lanzamiento</label>
+                <input type="date" id="fechaLanzamiento" required class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-600">Notas de Cambios</label>
+                <textarea id="notasCambios" rows="3" class="w-full mt-1 p-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-gray-500"></textarea>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 w-full transition">Guardar</button>
+                <button type="button" id="btnCancel" class="hidden bg-gray-300 text-gray-800 px-4 py-2 rounded hover:bg-gray-400 w-full transition">Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white p-6 rounded shadow-sm border border-gray-200 md:col-span-2">
+        <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-gray-700">Registros</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 text-sm">
+                    <th class="p-3">Paquete</th>
+                    <th class="p-3">Versión</th>
+                    <th class="p-3">Fecha</th>
+                    <th class="p-3 text-right">Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="tableBody" class="text-sm">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
